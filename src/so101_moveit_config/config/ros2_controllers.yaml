@@ -1,0 +1,42 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 10
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    gripper_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+arm_controller:
+  ros__parameters:
+    joints:
+      - shoulder_pan
+      - shoulder_lift
+      - elbow_flex
+      - wrist_flex
+      - wrist_roll
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+    constraints:
+      stopped_velocity_tolerance: 0.05
+      goal_time: 5.0  # 容許馬達比預計時間晚 2 秒才走到位
+      shoulder_pan: { trajectory: 1.0, goal: 1.0 }
+      shoulder_lift: { trajectory: 1.0, goal: 1.0 }
+      elbow_flex: { trajectory: 1.0, goal: 1.0 }
+      wrist_flex: { trajectory: 1.0, goal: 1.0 }
+      wrist_roll: { trajectory: 1.0, goal: 1.0 }
+
+gripper_controller:
+  ros__parameters:
+    joints:
+      - gripper
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position

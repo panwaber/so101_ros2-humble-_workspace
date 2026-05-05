@@ -1,0 +1,11 @@
+# 忽略 ROS 2 編譯與生成的資料夾
+build/
+install/
+log/
+
+# 忽略 Python 暫存檔
+__pycache__/
+*.pyc
+
+# 忽略 VS Code 設定檔 (如果你有用)
+.vscode/

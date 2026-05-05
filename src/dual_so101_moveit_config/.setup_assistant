@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: so101_description
+    relative_path: urdf/dual_arm_scene.xacro
+  srdf:
+    relative_path: config/dual_so101.srdf
+  package_settings:
+    author_name: waber
+    author_email: panwaber666@gmail.com
+    generated_timestamp: 1777711899

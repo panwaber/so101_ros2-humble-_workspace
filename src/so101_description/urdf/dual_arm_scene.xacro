@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<robot name="dual_so101" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- 引入剛才寫好的手臂藍圖 -->
+  <xacro:include filename="$(find so101_description)/urdf/so101_macro.xacro" />
+
+  <!-- 建立一個無重量的世界基準點 (解決之前 KDL 報錯的問題) -->
+  <link name="world"/>
+
+  <!-- 召喚第一隻手臂 (arm1)，放在左邊 (y = 0.25) -->
+  <xacro:so_arm_100 parent="world" prefix="arm1_">
+    <origin xyz="0 0.25 0" rpy="0 0 0" />
+  </xacro:so_arm_100>
+
+  <!-- 召喚第二隻手臂 (arm2)，放在右邊 (y = -0.25)，並讓它面對面 (旋轉 180 度) -->
+  <xacro:so_arm_100 parent="world" prefix="arm2_">
+    <origin xyz="0 -0.25 0" rpy="0 0 3.14159" />
+  </xacro:so_arm_100>
+
+</robot>

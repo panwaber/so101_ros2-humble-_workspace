@@ -1,0 +1,44 @@
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+
+moveit_simple_controller_manager:
+  controller_names:
+    - arm1_controller
+    - arm2_controller
+    - arm1_gripper_controller
+    - arm2_gripper_controller
+
+  arm1_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: true
+    joints:
+      - arm1_shoulder_pan
+      - arm1_shoulder_lift
+      - arm1_elbow_flex
+      - arm1_wrist_flex
+      - arm1_wrist_roll
+
+  arm2_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: true
+    joints:
+      - arm2_shoulder_pan
+      - arm2_shoulder_lift
+      - arm2_elbow_flex
+      - arm2_wrist_flex
+      - arm2_wrist_roll
+
+  arm1_gripper_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: true
+    joints:
+      - arm1_gripper
+
+  arm2_gripper_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: true
+    joints:
+      - arm2_gripper
